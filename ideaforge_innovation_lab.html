@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDEAFORGE — Innovation &amp; Prototype Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0c0e',
+            surface: '#111215',
+            surfaceElevated: '#15171c',
+            forgeOrange: '#ff6b1a',
+            forgeAmber: '#ff8a3d',
+            mutedText: '#8e929b',
+            crispWhite: '#f4f4f5',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #0b0c0e;
+      --bg-card: #111215;
+      --accent-orange: #ff6b1a;
+      --glow-orange: rgba(255, 107, 26, 0.24);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle hairline border utility */
+    .hairline {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Warm radial ambient bloom behind the hanging bulb */
+    .bulb-ambient {
+      background: radial-gradient(circle at 50% 56%, rgba(255, 107, 26, 0.34) 0%, rgba(255, 85, 0, 0.14) 36%, rgba(11, 12, 14, 0) 70%);
+    }
+
+    /* Neon filament SVG glow */
+    .filament-glow {
+      filter: drop-shadow(0 0 8px rgba(255, 107, 26, 1))
+              drop-shadow(0 0 22px rgba(255, 95, 15, 0.78))
+              drop-shadow(0 0 52px rgba(255, 85, 0, 0.45));
+      animation: filamentPulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes filamentPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 107, 26, 1))
+                drop-shadow(0 0 22px rgba(255, 95, 15, 0.78))
+                drop-shadow(0 0 52px rgba(255, 85, 0, 0.45));
+      }
+      50% {
+        filter: drop-shadow(0 0 12px rgba(255, 135, 55, 1))
+                drop-shadow(0 0 30px rgba(255, 107, 26, 0.9))
+                drop-shadow(0 0 64px rgba(255, 85, 0, 0.58));
+      }
+    }
+
+    /* Subtle pendulum sway on the suspended bulb */
+    .bulb-pendulum {
+      transform-origin: 50% 0%;
+      animation: gentleSway 7s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-0.8deg); }
+      50% { transform: rotate(0.8deg); }
+    }
+
+    /* Beacon box glow in banner */
+    .beacon-glow {
+      box-shadow: 0 0 36px rgba(255, 107, 26, 0.22), inset 0 0 18px rgba(255, 107, 26, 0.14);
+    }
+
+    /* Custom accordion styling */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details .faq-minus {
+      display: none;
+    }
+    details[open] .faq-plus {
+      display: none;
+    }
+    details[open] .faq-minus {
+      display: inline;
+      color: #ff6b1a;
+    }
+
+    /* Vertical text utility */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-forgeOrange selection:text-white">
+
+  <!-- Top Reading Progress Line -->
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-forgeOrange origin-left scale-x-0 z-50 transition-transform duration-75"></div>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Left: Sharp Lightning Bolt Logo + IDEAFORGE -->
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 flex items-center justify-center text-forgeOrange group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13.5 2L4.5 14H11.5L10.5 22L19.5 10H12.5L13.5 2Z" fill="#ff6b1a" stroke="#ff8a3d" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="leading-none">
+          <span class="block text-[15px] sm:text-base font-bold tracking-[0.18em] text-crispWhite uppercase">IDEAFORGE</span>
+          <span class="block text-[9px] tracking-[0.26em] text-mutedText uppercase mt-1">INNOVATION LAB</span>
+        </div>
+      </a>
+
+      <!-- Center: Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-mutedText">
+        <a href="#problem" class="hover:text-crispWhite transition-colors">The Problem</a>
+        <a href="#ideas" class="hover:text-crispWhite transition-colors">Ideas</a>
+        <a href="#tracks" class="hover:text-crispWhite transition-colors">Tracks</a>
+        <a href="#process" class="hover:text-crispWhite transition-colors">Process</a>
+        <a href="#faq" class="hover:text-crispWhite transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Right: Outline Pill Button + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="#submit" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-medium tracking-wide text-crispWhite bg-surface border border-forgeOrange/45 hover:border-forgeOrange hover:bg-forgeOrange/10 transition-all">
+          Pitch an Idea
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border hairline text-mutedText hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t hairline bg-surface px-6 py-4 space-y-3 text-sm text-mutedText">
+      <a href="#problem" class="block py-1.5 hover:text-white">The Problem</a>
+      <a href="#ideas" class="block py-1.5 hover:text-white">Ideas</a>
+      <a href="#tracks" class="block py-1.5 hover:text-white">Tracks</a>
+      <a href="#process" class="block py-1.5 hover:text-white">Process</a>
+      <a href="#faq" class="block py-1.5 hover:text-white">FAQ</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="relative overflow-hidden border-b hairline">
+    <!-- Giant Background Watermark ("FORGE") -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute right-[4%] lg:right-[6%] top-[44%] -translate-y-1/2 font-sans font-extrabold text-[8.5rem] sm:text-[13rem] lg:text-[17.5rem] tracking-[-0.03em] text-white/[0.028] leading-none uppercase">
+      FORGE
+    </div>
+
+    <!-- Ambient Orange Bloom Behind Hanging Bulb -->
+    <div aria-hidden="true" class="pointer-events-none absolute right-[-8%] lg:right-[5%] top-[-6%] w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] bulb-ambient"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Column: Copy & CTAs -->
+        <div class="lg:col-span-7 z-10">
+          <p class="text-[11px] font-semibold tracking-[0.24em] text-mutedText uppercase mb-5">
+            IDEAS <span class="text-forgeOrange mx-1.5">·</span> PROTOTYPES <span class="text-forgeOrange mx-1.5">·</span> IMPACT
+          </p>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold text-crispWhite leading-[1.1] tracking-[-0.015em] mb-6">
+            Powering <span class="text-forgeOrange">Bold Ideas</span> Into Reality.
+          </h1>
+
+          <p class="text-base sm:text-[17px] text-mutedText leading-relaxed max-w-xl mb-9 font-normal">
+            Great ideas die in notebooks. Pitch yours to IDEAFORGE, get candid feedback from builders, and forge a tested prototype in 30 days.
+          </p>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="flex flex-wrap items-center gap-6 mb-12">
+            <a href="#submit" class="inline-flex items-center gap-2.5 bg-forgeOrange hover:bg-forgeAmber text-obsidian font-semibold text-sm px-7 py-3.5 rounded-full shadow-[0_10px_30px_rgba(255,107,26,0.32)] hover:shadow-[0_14px_38px_rgba(255,107,26,0.45)] transition-all">
+              <span>Pitch Your Idea</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a href="#ideas" class="inline-flex items-center gap-2.5 text-sm font-medium text-crispWhite hover:text-forgeOrange transition-colors py-2 px-1 group">
+              <span class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-forgeOrange group-hover:border-forgeOrange/60 transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </span>
+              <span class="border-b border-white/25 group-hover:border-forgeOrange pb-0.5">Browse Live Ideas</span>
+            </a>
+          </div>
+
+          <!-- 4 Trust / Metric Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t hairline max-w-2xl">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-forgeOrange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-xs text-mutedText"><strong class="text-crispWhite font-medium">2,400+</strong> Ideas Pitched</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-forgeOrange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-xs text-mutedText"><strong class="text-crispWhite font-medium">310</strong> Prototypes Built</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-forgeOrange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-xs text-mutedText"><strong class="text-crispWhite font-medium">85%</strong> 48h Feedback</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-forgeOrange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <span class="text-xs text-mutedText"><strong class="text-crispWhite font-medium">42</strong> Countries</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Suspended Glowing Neon-Orange Filament Bulb -->
+        <div class="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[430px]">
+          <div class="bulb-pendulum relative w-64 sm:w-72 flex flex-col items-center -mt-14 lg:-mt-28">
+            <svg viewBox="0 0 260 440" class="w-full h-auto overflow-visible" role="img" aria-label="Glowing orange filament lightbulb suspended from above">
+              <defs>
+                <!-- Matte dark metallic socket gradient -->
+                <linearGradient id="socketGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#121316" />
+                  <stop offset="32%" stop-color="#2c2f36" />
+                  <stop offset="68%" stop-color="#1a1c21" />
+                  <stop offset="100%" stop-color="#0d0e11" />
+                </linearGradient>
+                <!-- Orange power cord gradient -->
+                <linearGradient id="cordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#c94b0c" />
+                  <stop offset="50%" stop-color="#ff7b2e" />
+                  <stop offset="100%" stop-color="#b83e06" />
+                </linearGradient>
+                <!-- Subtle glass reflection -->
+                <linearGradient id="glassTint" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255, 107, 26, 0.16)" />
+                  <stop offset="100%" stop-color="rgba(255, 107, 26, 0.03)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Suspended Orange Cord extending from very top -->
+              <rect x="126.5" y="-90" width="7" height="175" fill="url(#cordGrad)" />
+
+              <!-- Cord Strain Relief Collar -->
+              <path d="M118 82 L142 82 L145 96 L115 96 Z" fill="#181a1f" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+              <!-- Matte Black Cylinder Lamp Holder -->
+              <rect x="92" y="95" width="76" height="84" rx="8" fill="url(#socketGrad)" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+              <!-- Subtle socket rim highlight -->
+              <line x1="94" y1="173" x2="166" y2="173" stroke="#ff6b1a" stroke-opacity="0.55" stroke-width="1.5"/>
+
+              <!-- Faint outer glass envelope -->
+              <path d="M104 179 C104 205, 68 232, 68 282 C68 320, 95 348, 130 348 C165 348, 192 320, 192 282 C192 232, 156 205, 156 179 Z"
+                    fill="url(#glassTint)" />
+
+              <!-- Glowing Neon-Orange Bulb Silhouette & Inner Filament -->
+              <g class="filament-glow">
+                <!-- Outer luminous bulb contour -->
+                <path d="M106 180 C106 206, 72 233, 72 281 C72 317, 97 344, 130 344 C163 344, 188 317, 188 281 C188 233, 154 206, 154 180 Z"
+                      fill="none" stroke="#ff6b1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Inner hot white-orange core line -->
+                <path d="M106 180 C106 206, 72 233, 72 281 C72 317, 97 344, 130 344 C163 344, 188 317, 188 281 C188 233, 154 206, 154 180 Z"
+                      fill="none" stroke="#ffd0a8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Top neck glow bar -->
+                <line x1="106" y1="180" x2="154" y2="180" stroke="#ff944d" stroke-width="3.8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right-Edge Vertical Indicator (matching reference) -->
+          <div class="hidden sm:flex flex-col items-center gap-3.5 absolute right-0 top-1/2 -translate-y-1/2 text-[9px] tracking-[0.28em] text-mutedText/75 uppercase select-none">
+            <span class="writing-vertical">IDEAS / POWER / PEOPLE</span>
+            <span class="w-px h-12 bg-gradient-to-b from-forgeOrange/75 to-white/15"></span>
+            <span class="text-[8px] tracking-[0.2em] text-mutedText/60">Scroll</span>
+            <a href="#tracks" aria-label="Scroll down" class="w-6 h-6 rounded-full border hairline flex items-center justify-center text-forgeOrange hover:border-forgeOrange transition-colors">
+              <span class="w-1.5 h-1.5 rounded-full bg-forgeOrange"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRACKS / SOLUTIONS ROW (matching "OUR SERVICES / Complete Electrical Solutions" 6-column grid) -->
+  <section id="tracks" class="py-20 lg:py-24 border-b hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Header Row -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-forgeOrange uppercase mb-2.5">PICK YOUR ARENA</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-crispWhite tracking-tight">
+            Six Innovation Tracks
+          </h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 max-w-md">
+          <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">
+            From early napkin sketches to functional prototypes, IDEAFORGE backs bold builders across six core domains.
+          </p>
+          <a href="#submit" class="inline-flex items-center gap-1.5 text-xs font-medium text-forgeOrange hover:text-forgeAmber shrink-0 transition-colors">
+            <span>View all tracks</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6-Column Minimalist Icon Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-5 text-center reveal">
+        <!-- Track 1: Climate & Nature -->
+        <div class="group px-1">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-forgeOrange group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <h3 class="text-[13px] font-semibold text-crispWhite mb-1.5 leading-snug">Climate &amp; Nature</h3>
+          <p class="text-[11px] text-mutedText leading-relaxed">
+            Water, waste, and resilient food systems.
+          </p>
+        </div>
+
+        <!-- Track 2: Health & Care -->
+        <div class="group px-1">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-forgeOrange group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>
+            </svg>
+          </div>
+          <h3 class="text-[13px] font-semibold text-crispWhite mb-1.5 leading-snug">Health &amp; Care</h3>
+          <p class="text-[11px] text-mutedText leading-relaxed">
+            Simple, kind, and accessible daily care.
+          </p>
+        </div>
+
+        <!-- Track 3: Education & Skills -->
+        <div class="group px-1">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-forgeOrange group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <h3 class="text-[13px] font-semibold text-crispWhite mb-1.5 leading-snug">Education &amp; Skills</h3>
+          <p class="text-[11px] text-mutedText leading-relaxed">
+            Peer-led learning and practical mentorship.
+          </p>
+        </div>
+
+        <!-- Track 4: Cities & Community -->
+        <div class="group px-1">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-forgeOrange group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/>
+              <path d="M5 21V7l8-4v18"/>
+              <path d="M19 21V11l-6-4"/>
+              <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+            </svg>
+          </div>
+          <h3 class="text-[13px] font-semibold text-crispWhite mb-1.5 leading-snug">Cities &amp; Community</h3>
+          <p class="text-[11px] text-mutedText leading-relaxed">
+            Safer streets and shared neighborhood tools.
+          </p>
+        </div>
+
+        <!-- Track 5: Clean Energy & Hardware -->
+        <div class="group px-1">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-forgeOrange group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3 class="text-[13px] font-semibold text-crispWhite mb-1.5 leading-snug">Clean Energy &amp; Hardware</h3>
+          <p class="text-[11px] text-mutedText leading-relaxed">
+            Off-grid micro-power and frugal devices.
+          </p>
+        </div>
+
+        <!-- Track 6: Civic & Social Impact -->
+        <div class="group px-1">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center text-forgeOrange group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 class="text-[13px] font-semibold text-crispWhite mb-1.5 leading-snug">Civic &amp; Social Impact</h3>
+          <p class="text-[11px] text-mutedText leading-relaxed">
+            Open public utilities and grassroots access.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. HIGH-IMPACT CALLOUT BANNER (matching "24/7 Emergency / Need urgent help?") -->
+      <div class="mt-20 reveal">
+        <div class="relative rounded-2xl bg-[#141519] border hairline p-7 sm:p-9 lg:px-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 overflow-hidden">
+          <!-- Subtle left orange radial accent -->
+          <div aria-hidden="true" class="pointer-events-none absolute -left-16 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-forgeOrange/18 blur-2xl"></div>
+
+          <!-- Left Beacon + Copy -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 relative z-10">
+            <div class="w-16 h-16 rounded-2xl bg-forgeOrange/10 border border-forgeOrange/35 beacon-glow flex items-center justify-center text-forgeOrange shrink-0">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M2 12h2M17.66 6.34l1.41-1.41"/>
+                <path d="M8 14a4 4 0 0 1 8 0v4H8v-4Z" fill="rgba(255,107,26,0.22)"/>
+                <path d="M6 18h12v2H6z"/>
+              </svg>
+            </div>
+
+            <div>
+              <p class="text-[10px] font-semibold tracking-[0.22em] text-forgeOrange uppercase mb-1.5">
+                48-HOUR RAPID FEEDBACK
+              </p>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-crispWhite leading-snug mb-1.5">
+                Got a bold idea?
+              </h3>
+              <p class="text-xs sm:text-sm text-mutedText max-w-xl">
+                Submit a 3-sentence pitch. IDEAFORGE’s mentor squad replies within 48 hours with one concrete next step.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right CTA + 3 Micro Trust Points -->
+          <div class="flex flex-col items-start lg:items-center gap-3 shrink-0 relative z-10 w-full sm:w-auto">
+            <a href="#submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-forgeOrange hover:bg-forgeAmber text-obsidian font-semibold text-sm px-8 py-3.5 rounded-full shadow-[0_8px_24px_rgba(255,107,26,0.28)] transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Pitch Your Idea — Free</span>
+            </a>
+            <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-mutedText">
+              <span>Zero equity taken</span>
+              <span class="text-white/25">·</span>
+              <span>Full IP ownership</span>
+              <span class="text-white/25">·</span>
+              <span>Honest feedback</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LIVE IDEAS SHOWCASE (matching "OUR WORK / Recent Projects") -->
+  <section id="ideas" class="py-20 lg:py-24 border-b hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Header Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-forgeOrange uppercase mb-2.5">LIVE ON THE FORGE</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-crispWhite tracking-tight">
+            Back the Ideas You Want Built
+          </h2>
+        </div>
+
+        <a href="#submit" class="inline-flex items-center gap-1.5 text-xs font-medium text-forgeOrange hover:text-forgeAmber transition-colors">
+          <span>Submit yours</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <!-- 3+ Sleek Dark Project Cards (New pitches dynamically append here) -->
+      <div id="ideas-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        
+        <!-- Card 1: Rooftop Rain Bank -->
+        <article class="group rounded-xl bg-[#121316] border border-[#22242a] overflow-hidden flex flex-col justify-between hover:border-forgeOrange/45 transition-all duration-300">
+          <div>
+            <div class="relative h-48 bg-[#0e1014] overflow-hidden border-b border-[#22242a]">
+              <svg viewBox="0 0 400 220" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                <defs>
+                  <radialGradient id="warmGlow1" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.34"/>
+                    <stop offset="65%" stop-color="#ff6b1a" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="220" fill="#0d0e12"/>
+                <rect width="400" height="220" fill="url(#warmGlow1)"/>
+                <path d="M50 155 L200 85 L350 155" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+                <rect x="115" y="128" width="46" height="58" rx="4" fill="#16181f" stroke="#ff6b1a" stroke-opacity="0.65" stroke-width="1.5"/>
+                <rect x="177" y="128" width="46" height="58" rx="4" fill="#16181f" stroke="#ff6b1a" stroke-opacity="0.85" stroke-width="1.5"/>
+                <rect x="239" y="128" width="46" height="58" rx="4" fill="#16181f" stroke="#ff6b1a" stroke-opacity="0.65" stroke-width="1.5"/>
+                <rect x="121" y="156" width="34" height="24" rx="2" fill="#ff6b1a" fill-opacity="0.35"/>
+                <rect x="183" y="146" width="34" height="34" rx="2" fill="#ff6b1a" fill-opacity="0.55"/>
+                <rect x="245" y="162" width="34" height="18" rx="2" fill="#ff6b1a" fill-opacity="0.3"/>
+                <line x1="140" y1="45" x2="140" y2="62" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="200" y1="32" x2="200" y2="54" stroke="#ff8a3d" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="260" y1="48" x2="260" y2="65" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-sm border hairline text-[10px] font-semibold tracking-widest uppercase text-forgeOrange">
+                Climate
+              </span>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-semibold text-crispWhite mb-2 group-hover:text-forgeOrange transition-colors">
+                Rooftop Rain Bank
+              </h3>
+              <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Low-cost modular roof tanks that capture monsoon rainfall and share clean reserves across the street.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t hairline/50">
+            <button type="button" data-vote data-id="rain-bank" data-base="128" aria-pressed="false"
+              class="vote-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-crispWhite hover:border-forgeOrange/60 transition-all">
+              <span class="vote-arrow text-forgeOrange transition-transform">▲</span>
+              <span><strong class="vote-count font-semibold">128</strong> Backers</span>
+            </button>
+            <span class="text-[11px] text-mutedText">Sprint #14</span>
+          </div>
+        </article>
+
+        <!-- Card 2: PillPal for Elders -->
+        <article class="group rounded-xl bg-[#121316] border border-[#22242a] overflow-hidden flex flex-col justify-between hover:border-forgeOrange/45 transition-all duration-300">
+          <div>
+            <div class="relative h-48 bg-[#0e1014] overflow-hidden border-b border-[#22242a]">
+              <svg viewBox="0 0 400 220" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                <defs>
+                  <radialGradient id="warmGlow2" cx="50%" cy="50%" r="52%">
+                    <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.38"/>
+                    <stop offset="65%" stop-color="#ff6b1a" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="220" fill="#0d0e12"/>
+                <rect width="400" height="220" fill="url(#warmGlow2)"/>
+                <rect x="145" y="42" width="110" height="136" rx="22" fill="#15171e" stroke="#ff6b1a" stroke-opacity="0.75" stroke-width="1.8"/>
+                <circle cx="200" cy="96" r="24" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="200" cy="96" r="10" fill="#ff6b1a" fill-opacity="0.7"/>
+                <path d="M118 82 C108 92, 108 108, 118 118" fill="none" stroke="#ff6b1a" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M282 82 C292 92, 292 108, 282 118" fill="none" stroke="#ff6b1a" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="168" y="142" width="64" height="14" rx="7" fill="#ff6b1a" fill-opacity="0.28"/>
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-sm border hairline text-[10px] font-semibold tracking-widest uppercase text-forgeOrange">
+                Health
+              </span>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-semibold text-crispWhite mb-2 group-hover:text-forgeOrange transition-colors">
+                PillPal for Elders
+              </h3>
+              <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Voice-first tactile medicine reminders built specifically for seniors who do not use smartphones.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t hairline/50">
+            <button type="button" data-vote data-id="pillpal" data-base="96" aria-pressed="false"
+              class="vote-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-crispWhite hover:border-forgeOrange/60 transition-all">
+              <span class="vote-arrow text-forgeOrange transition-transform">▲</span>
+              <span><strong class="vote-count font-semibold">96</strong> Backers</span>
+            </button>
+            <span class="text-[11px] text-mutedText">Sprint #15</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Skill Swap Circles -->
+        <article class="group rounded-xl bg-[#121316] border border-[#22242a] overflow-hidden flex flex-col justify-between hover:border-forgeOrange/45 transition-all duration-300">
+          <div>
+            <div class="relative h-48 bg-[#0e1014] overflow-hidden border-b border-[#22242a]">
+              <svg viewBox="0 0 400 220" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                <defs>
+                  <radialGradient id="warmGlow3" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.34"/>
+                    <stop offset="65%" stop-color="#ff6b1a" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="220" fill="#0d0e12"/>
+                <rect width="400" height="220" fill="url(#warmGlow3)"/>
+                <circle cx="165" cy="110" r="46" fill="none" stroke="#ff6b1a" stroke-opacity="0.75" stroke-width="1.6"/>
+                <circle cx="235" cy="110" r="46" fill="none" stroke="#ff8a3d" stroke-opacity="0.65" stroke-width="1.6"/>
+                <circle cx="200" cy="78" r="34" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                <circle cx="165" cy="110" r="5" fill="#ff6b1a"/>
+                <circle cx="235" cy="110" r="5" fill="#ff6b1a"/>
+                <circle cx="200" cy="110" r="6" fill="#ffb37a"/>
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-sm border hairline text-[10px] font-semibold tracking-widest uppercase text-forgeOrange">
+                Education
+              </span>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-semibold text-crispWhite mb-2 group-hover:text-forgeOrange transition-colors">
+                Skill Swap Circles
+              </h3>
+              <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Neighbors trade 1-hour hands-on lessons: guitar for English, or coding for home cooking.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t hairline/50">
+            <button type="button" data-vote data-id="skill-swap" data-base="211" aria-pressed="false"
+              class="vote-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium border border-white/15 text-crispWhite hover:border-forgeOrange/60 transition-all">
+              <span class="vote-arrow text-forgeOrange transition-transform">▲</span>
+              <span><strong class="vote-count font-semibold">211</strong> Backers</span>
+            </button>
+            <span class="text-[11px] text-forgeOrange font-medium">Top Voted</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SIMPLE PROCESS (matching "SIMPLE PROCESS / How We Work" 4-column numbered timeline) -->
+  <section id="process" class="py-20 lg:py-24 border-b hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-14 reveal">
+        <p class="text-[11px] font-semibold tracking-[0.22em] text-forgeOrange uppercase mb-2.5">THE 30-DAY PATH</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-crispWhite tracking-tight">
+          How We Forge Ideas
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 reveal">
+        <!-- Step 01 -->
+        <div class="relative">
+          <div class="flex items-center gap-3.5 mb-5">
+            <span class="font-serif text-2xl font-medium text-white/25 select-none">01</span>
+            <span class="w-9 h-9 rounded-lg border border-forgeOrange/30 bg-forgeOrange/5 flex items-center justify-center text-forgeOrange">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <span class="hidden lg:block flex-1 h-px bg-gradient-to-r from-white/10 to-transparent ml-2"></span>
+          </div>
+          <h3 class="text-sm font-semibold text-crispWhite mb-2">Pitch</h3>
+          <p class="text-xs text-mutedText leading-relaxed">
+            Share your idea in three clear sentences. No pitch deck or jargon required.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="relative">
+          <div class="flex items-center gap-3.5 mb-5">
+            <span class="font-serif text-2xl font-medium text-white/25 select-none">02</span>
+            <span class="w-9 h-9 rounded-lg border border-forgeOrange/30 bg-forgeOrange/5 flex items-center justify-center text-forgeOrange">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+            </span>
+            <span class="hidden lg:block flex-1 h-px bg-gradient-to-r from-white/10 to-transparent ml-2"></span>
+          </div>
+          <h3 class="text-sm font-semibold text-crispWhite mb-2">Test</h3>
+          <p class="text-xs text-mutedText leading-relaxed">
+            The community votes and mentors stress-test your riskiest assumption first.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="relative">
+          <div class="flex items-center gap-3.5 mb-5">
+            <span class="font-serif text-2xl font-medium text-white/25 select-none">03</span>
+            <span class="w-9 h-9 rounded-lg border border-forgeOrange/30 bg-forgeOrange/5 flex items-center justify-center text-forgeOrange">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </span>
+            <span class="hidden lg:block flex-1 h-px bg-gradient-to-r from-white/10 to-transparent ml-2"></span>
+          </div>
+          <h3 class="text-sm font-semibold text-crispWhite mb-2">Build</h3>
+          <p class="text-xs text-mutedText leading-relaxed">
+            Pair with an IDEAFORGE squad to craft a clickable or physical prototype in 30 days.
+          </p>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="relative">
+          <div class="flex items-center gap-3.5 mb-5">
+            <span class="font-serif text-2xl font-medium text-white/25 select-none">04</span>
+            <span class="w-9 h-9 rounded-lg border border-forgeOrange/30 bg-forgeOrange/5 flex items-center justify-center text-forgeOrange">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="text-sm font-semibold text-crispWhite mb-2">Launch</h3>
+          <p class="text-xs text-mutedText leading-relaxed">
+            Present at Demo Day, onboard your first real users, and decide your next move.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. THE PROBLEM, TESTIMONIAL, FAQ & PITCH SUBMISSION FORM -->
+  <section id="problem" class="py-20 lg:py-24 border-b hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-24">
+      
+      <!-- Why Most Ideas Stall + Founder Quote Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+        <!-- Left: Why Most Ideas Stall -->
+        <div class="lg:col-span-6">
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-forgeOrange uppercase mb-2.5">THE PROBLEM</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-crispWhite tracking-tight mb-4">
+            Why Most Ideas Stall
+          </h2>
+          <p class="text-sm text-mutedText leading-relaxed mb-8">
+            Most ideas don’t fail because they are bad—they fail because they stay trapped in isolation without a first real-world test.
+          </p>
+
+          <div class="space-y-5">
+            <div class="pl-4 border-l-2 border-forgeOrange">
+              <h3 class="text-sm font-semibold text-crispWhite mb-1">No Honest Feedback</h3>
+              <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Friends say “great idea!” to be polite. Real users and builders tell you what is actually missing.
+              </p>
+            </div>
+
+            <div class="pl-4 border-l-2 border-forgeOrange/60">
+              <h3 class="text-sm font-semibold text-crispWhite mb-1">No Concrete Next Step</h3>
+              <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Without a small, time-boxed first experiment, early excitement fades within a week.
+              </p>
+            </div>
+
+            <div class="pl-4 border-l-2 border-forgeOrange/35">
+              <h3 class="text-sm font-semibold text-crispWhite mb-1">No Builder Squad</h3>
+              <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Concepts accelerate when a designer, a developer, and a constructive skeptic join forces.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Testimonial Card with Metric Callouts -->
+        <div class="lg:col-span-6 lg:mt-8">
+          <div class="relative rounded-2xl bg-surface border hairline p-8 sm:p-10 overflow-hidden">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-forgeOrange/12 blur-2xl"></div>
+            <svg class="w-8 h-8 text-forgeOrange/60 mb-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <blockquote class="font-serif text-xl sm:text-2xl text-crispWhite leading-relaxed mb-6">
+              “I had the idea for two years. In three weeks on IDEAFORGE I had a prototype and my first ten real users.”
+            </blockquote>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t hairline">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-forgeOrange/15 border border-forgeOrange/40 flex items-center justify-center text-forgeOrange font-serif font-semibold text-sm">
+                  N
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-crispWhite">Nusrat</div>
+                  <div class="text-xs text-mutedText">Founder of Skill Swap Circles</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-6">
+                <div>
+                  <div class="font-serif text-xl font-bold text-forgeOrange leading-none">30 Days</div>
+                  <div class="text-[10px] uppercase tracking-wider text-mutedText mt-1">To Prototype</div>
+                </div>
+                <div class="h-7 w-px bg-white/10"></div>
+                <div>
+                  <div class="font-serif text-xl font-bold text-crispWhite leading-none">100%</div>
+                  <div class="text-[10px] uppercase tracking-wider text-mutedText mt-1">IP Yours</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion + Pitch Submission Form Split -->
+      <div id="faq" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-6 reveal">
+        
+        <!-- Left: FAQ Accordion -->
+        <div class="lg:col-span-6">
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-forgeOrange uppercase mb-2.5">COMMON QUESTIONS</p>
+          <h2 class="font-serif text-3xl font-semibold text-crispWhite tracking-tight mb-7">
+            Questions People Ask
+          </h2>
+
+          <div class="space-y-3">
+            <details class="group rounded-xl bg-surface border hairline px-5 py-4 open:border-forgeOrange/40 transition-colors" open>
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-medium text-crispWhite">
+                <span>Do I need a finished product or slide deck?</span>
+                <span class="text-lg font-semibold text-mutedText shrink-0 leading-none">
+                  <span class="faq-plus">+</span>
+                  <span class="faq-minus">−</span>
+                </span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                No. A rough three-sentence description is plenty. Our first step together is shaping your idea into a clear, testable hypothesis.
+              </p>
+            </details>
+
+            <details class="group rounded-xl bg-surface border hairline px-5 py-4 open:border-forgeOrange/40 transition-colors">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-medium text-crispWhite">
+                <span>Who owns the intellectual property of my idea?</span>
+                <span class="text-lg font-semibold text-mutedText shrink-0 leading-none">
+                  <span class="faq-plus">+</span>
+                  <span class="faq-minus">−</span>
+                </span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                You retain 100% ownership. Everything you pitch on IDEAFORGE remains yours, and you decide what gets shared publicly on the live board.
+              </p>
+            </details>
+
+            <details class="group rounded-xl bg-surface border hairline px-5 py-4 open:border-forgeOrange/40 transition-colors">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-medium text-crispWhite">
+                <span>Is it really free to join?</span>
+                <span class="text-lg font-semibold text-mutedText shrink-0 leading-none">
+                  <span class="faq-plus">+</span>
+                  <span class="faq-minus">−</span>
+                </span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Yes. Pitching, community voting, and 48-hour mentor feedback are completely free. Top-backed ideas also receive full prototype sprint support at zero cost.
+              </p>
+            </details>
+
+            <details class="group rounded-xl bg-surface border hairline px-5 py-4 open:border-forgeOrange/40 transition-colors">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-medium text-crispWhite">
+                <span>I am not a developer. Can I still participate?</span>
+                <span class="text-lg font-semibold text-mutedText shrink-0 leading-none">
+                  <span class="faq-plus">+</span>
+                  <span class="faq-minus">−</span>
+                </span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-[13px] text-mutedText leading-relaxed">
+                Absolutely. Prototype squads need domain experts, storytellers, researchers, and designers just as much as engineers.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Right: Sleek Dark Pitch Submission Form Card -->
+        <div id="submit" class="lg:col-span-6">
+          <div class="rounded-2xl bg-[#141519] border hairline p-7 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.45)] relative overflow-hidden">
+            <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-forgeOrange/15 blur-3xl"></div>
+
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-forgeOrange uppercase mb-2">START YOUR SPRINT</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-crispWhite mb-2">
+              Pitch Your Idea to IDEAFORGE
+            </h2>
+            <p class="text-xs sm:text-[13px] text-mutedText mb-6">
+              Tell us what you want to build. We reply within 48 hours with one concrete next step and publish your concept live.
+            </p>
+
+            <form id="pitch-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pitch-name" class="block text-[11px] font-medium text-mutedText uppercase tracking-wider mb-1.5">Your Name</label>
+                  <input id="pitch-name" name="name" type="text" required placeholder="Alex Rivera"
+                    class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-crispWhite placeholder:text-white/25 focus:outline-none focus:border-forgeOrange transition-colors" />
+                </div>
+                <div>
+                  <label for="pitch-email" class="block text-[11px] font-medium text-mutedText uppercase tracking-wider mb-1.5">Email Address</label>
+                  <input id="pitch-email" name="email" type="email" required placeholder="alex@example.com"
+                    class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-crispWhite placeholder:text-white/25 focus:outline-none focus:border-forgeOrange transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pitch-title" class="block text-[11px] font-medium text-mutedText uppercase tracking-wider mb-1.5">Idea Title</label>
+                  <input id="pitch-title" name="title" type="text" required placeholder="Solar Micro-Grid Kit"
+                    class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-crispWhite placeholder:text-white/25 focus:outline-none focus:border-forgeOrange transition-colors" />
+                </div>
+                <div>
+                  <label for="pitch-track" class="block text-[11px] font-medium text-mutedText uppercase tracking-wider mb-1.5">Innovation Track</label>
+                  <select id="pitch-track" name="track"
+                    class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-crispWhite focus:outline-none focus:border-forgeOrange transition-colors">
+                    <option value="Climate">Climate &amp; Nature</option>
+                    <option value="Health">Health &amp; Care</option>
+                    <option value="Education">Education &amp; Skills</option>
+                    <option value="Cities">Cities &amp; Community</option>
+                    <option value="Clean Energy">Clean Energy &amp; Hardware</option>
+                    <option value="Civic Impact">Civic &amp; Social Impact</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="pitch-desc" class="block text-[11px] font-medium text-mutedText uppercase tracking-wider mb-1.5">Your Idea (3 Sentences)</label>
+                <textarea id="pitch-desc" name="description" rows="4" required placeholder="What problem are you solving, who is it for, and how does your idea work?"
+                  class="w-full rounded-xl bg-obsidian border hairline px-4 py-3 text-sm text-crispWhite placeholder:text-white/25 focus:outline-none focus:border-forgeOrange transition-colors resize-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full bg-forgeOrange hover:bg-forgeAmber text-obsidian font-semibold text-sm py-3.5 px-6 rounded-full shadow-[0_10px_28px_rgba(255,107,26,0.28)] transition-all flex items-center justify-center gap-2">
+                <span>Pitch My Idea</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <!-- Interactive Confirmation / Validation Message Box -->
+              <div id="form-feedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs leading-relaxed"></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. MINIMALIST DARK FOOTER -->
+  <footer class="py-12 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 flex items-center justify-center text-forgeOrange">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13.5 2L4.5 14H11.5L10.5 22L19.5 10H12.5L13.5 2Z" fill="#ff6b1a" stroke="#ff8a3d" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <span class="text-sm font-bold tracking-[0.18em] text-crispWhite uppercase">IDEAFORGE</span>
+          <span class="block text-xs text-mutedText mt-0.5">Powering bold ideas into tested prototypes.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs text-mutedText">
+        <a href="#problem" class="hover:text-crispWhite transition-colors">The Problem</a>
+        <a href="#ideas" class="hover:text-crispWhite transition-colors">Ideas</a>
+        <a href="#tracks" class="hover:text-crispWhite transition-colors">Tracks</a>
+        <a href="#process" class="hover:text-crispWhite transition-colors">Process</a>
+        <a href="#submit" class="text-forgeOrange hover:text-forgeAmber transition-colors">Pitch an Idea</a>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 pt-6 border-t hairline flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-mutedText/70">
+      <p>© 2026 IDEAFORGE. All ideas stay yours.</p>
+      <p>Innovation Lab · Built for bold problem solvers.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Toast Notification -->
+  <div id="vote-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-[#141519] border border-forgeOrange/45 text-crispWhite text-xs px-4 py-3 rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.6)] flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-forgeOrange"></span>
+    <span id="vote-toast-text">Idea backed!</span>
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Scroll Progress Bar
+      const progressBar = document.getElementById('scroll-progress');
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - doc.clientHeight;
+        if (progressBar && maxScroll > 0) {
+          const ratio = Math.min(1, Math.max(0, doc.scrollTop / maxScroll));
+          progressBar.style.transform = `scaleX(${ratio})`;
+        }
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // 2. Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 3. Scroll Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 4. Toast Helper
+      const toastEl = document.getElementById('vote-toast');
+      const toastText = document.getElementById('vote-toast-text');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl || !toastText) return;
+        toastText.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+        }, 2600);
+      }
+
+      // 5. Interactive Back-an-Idea Upvote Buttons (with localStorage persistence)
+      let savedVotes = {};
+      try {
+        savedVotes = JSON.parse(localStorage.getItem('ideaforge_votes_v1') || '{}');
+      } catch (e) {
+        savedVotes = {};
+      }
+
+      function bindVoteButton(btn) {
+        const id = btn.getAttribute('data-id');
+        const base = parseInt(btn.getAttribute('data-base'), 10) || 0;
+        const countEl = btn.querySelector('.vote-count');
+        const arrowEl = btn.querySelector('.vote-arrow');
+
+        function renderState(isVoted) {
+          btn.setAttribute('aria-pressed', isVoted ? 'true' : 'false');
+          if (countEl) countEl.textContent = base + (isVoted ? 1 : 0);
+
+          if (isVoted) {
+            btn.classList.remove('border-white/15', 'text-crispWhite');
+            btn.classList.add('bg-forgeOrange', 'border-forgeOrange', 'text-obsidian', 'font-semibold');
+            if (arrowEl) {
+              arrowEl.classList.remove('text-forgeOrange');
+              arrowEl.classList.add('text-obsidian');
+            }
+          } else {
+            btn.classList.add('border-white/15', 'text-crispWhite');
+            btn.classList.remove('bg-forgeOrange', 'border-forgeOrange', 'text-obsidian', 'font-semibold');
+            if (arrowEl) {
+              arrowEl.classList.add('text-forgeOrange');
+              arrowEl.classList.remove('text-obsidian');
+            }
+          }
+        }
+
+        renderState(Boolean(savedVotes[id]));
+
+        btn.addEventListener('click', () => {
+          savedVotes[id] = !savedVotes[id];
+          renderState(savedVotes[id]);
+          try {
+            localStorage.setItem('ideaforge_votes_v1', JSON.stringify(savedVotes));
+          } catch (e) {}
+          showToast(savedVotes[id] ? 'Backed! Added your support to this sprint.' : 'Support removed.');
+        });
+      }
+
+      document.querySelectorAll('[data-vote]').forEach(bindVoteButton);
+
+      // 6. Interactive Pitch Submission Form (dynamically appends to Live Ideas Grid)
+      const pitchForm = document.getElementById('pitch-form');
+      const feedbackBox = document.getElementById('form-feedback');
+      const ideasGrid = document.getElementById('ideas-grid');
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      if (pitchForm && feedbackBox) {
+        pitchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('pitch-name').value.trim();
+          const email = document.getElementById('pitch-email').value.trim();
+          const title = document.getElementById('pitch-title').value.trim();
+          const track = document.getElementById('pitch-track').value;
+          const desc = document.getElementById('pitch-desc').value.trim();
+
+          feedbackBox.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/30', 'text-red-300', 'bg-forgeOrange/10', 'border-forgeOrange/40', 'text-crispWhite');
+
+          if (!name || !email || !email.includes('@') || !title || !desc) {
+            feedbackBox.classList.add('bg-red-500/10', 'border', 'border-red-500/30', 'text-red-300');
+            feedbackBox.textContent = 'Please complete your name, valid email, idea title, and 3-sentence pitch.';
+            return;
+          }
+
+          // Create & append new live card
+          if (ideasGrid) {
+            const newId = 'custom-' + Date.now();
+            savedVotes[newId] = true;
+            try {
+              localStorage.setItem('ideaforge_votes_v1', JSON.stringify(savedVotes));
+            } catch (err) {}
+
+            const card = document.createElement('article');
+            card.className = 'group rounded-xl bg-[#121316] border border-forgeOrange/50 overflow-hidden flex flex-col justify-between transition-all duration-300';
+            card.innerHTML = `
+              <div>
+                <div class="relative h-48 bg-[#0e1014] overflow-hidden border-b border-[#22242a]">
+                  <svg viewBox="0 0 400 220" class="w-full h-full object-cover" aria-hidden="true">
+                    <rect width="400" height="220" fill="#0d0e12"/>
+                    <circle cx="200" cy="110" r="65" fill="none" stroke="#ff6b1a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <polygon points="206 62 172 114 198 114 192 158 228 104 202 104 206 62" fill="#ff6b1a" fill-opacity="0.8"/>
+                  </svg>
+                  <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-sm border hairline text-[10px] font-semibold tracking-widest uppercase text-forgeOrange">
+                    ${escapeHtml(track)}
+                  </span>
+                  <span class="absolute top-3.5 right-3.5 px-2 py-0.5 rounded bg-forgeOrange text-obsidian text-[10px] font-bold uppercase tracking-wider">
+                    New Pitch
+                  </span>
+                </div>
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold text-crispWhite mb-2">${escapeHtml(title)}</h3>
+                  <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed">${escapeHtml(desc)}</p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t hairline/50">
+                <button type="button" data-vote data-id="${newId}" data-base="0" aria-pressed="true"
+                  class="vote-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs border transition-all">
+                  <span class="vote-arrow transition-transform">▲</span>
+                  <span><strong class="vote-count font-semibold">1</strong> Backers</span>
+                </button>
+                <span class="text-[11px] text-mutedText">By ${escapeHtml(name)}</span>
+              </div>
+            `;
+            ideasGrid.prepend(card);
+            const newBtn = card.querySelector('[data-vote]');
+            if (newBtn) bindVoteButton(newBtn);
+          }
+
+          feedbackBox.classList.add('bg-forgeOrange/10', 'border', 'border-forgeOrange/40', 'text-crispWhite');
+          feedbackBox.innerHTML = `<strong class="text-forgeOrange">Pitch live, ${escapeHtml(name)}!</strong> “${escapeHtml(title)}” has been added to the Live Ideas board and queued for IDEAFORGE’s mentor squad. Expect feedback at <span class="underline">${escapeHtml(email)}</span> within 48 hours.`;
+          pitchForm.reset();
+          showToast('Your pitch is now live on IDEAFORGE!');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
